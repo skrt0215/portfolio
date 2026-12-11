@@ -1,154 +1,101 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { FaCode, FaBrain, FaChartLine } from "react-icons/fa";
-import { colors, radius, cardStyle, fadeRise, stagger } from "@/lib/theme";
+import Image from "next/image";
+import { animate, onScroll } from "animejs";
+import { FiCheckSquare, FiLayers, FiCpu } from "react-icons/fi";
+import type { IconType } from "react-icons";
+import { useAnimeScope, whenPassed } from "@/lib/anime";
+import { about, profile } from "@/lib/content";
+import SectionHead from "./SectionHead";
+
+const highlightIcons: Record<string, IconType> = { test: FiCheckSquare, stack: FiLayers, ai: FiCpu };
 
 const About = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const highlights = [
-    {
-      icon: FaCode,
-      title: "Full-Stack Developer",
-      description: "Building scalable web applications",
-    },
-    {
-      icon: FaBrain,
-      title: "AI Integration",
-      description: "LLM-powered features, automation, and observability",
-    },
-    {
-      icon: FaChartLine,
-      title: "Data-Driven",
-      description: "ML models & analytics solutions",
-    },
-  ];
-
-  const stats = [
-    { value: "1+", label: "Years Experience" },
-    { value: "4", label: "Projects" },
-    { value: "40+", label: "Platform Users" },
-  ];
+  const ref = useAnimeScope<HTMLElement>((root, _scope, reduced) => {
+    if (reduced) return;
+    root.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
+      const target = Number(el.dataset.count);
+      const counter = { value: 0 };
+      el.textContent = "0";
+      let cancelPassed = () => {};
+      const anim = animate(counter, {
+        value: target,
+        duration: 1800,
+        ease: "outExpo",
+        onBegin: () => cancelPassed(),
+        onUpdate: () => {
+          el.textContent = String(Math.round(counter.value));
+        },
+        autoplay: onScroll({ target: el, enter: "92% top", repeat: false, sync: "play" }),
+      });
+      // Already scrolled past: show the final number instead of a 0 that never counts up.
+      cancelPassed = whenPassed(el, () => {
+        anim.revert();
+        el.textContent = String(target);
+      });
+    });
+  });
 
   return (
-    <section
-      id="about"
-      style={{ paddingTop: "120px", paddingBottom: "120px", position: "relative" }}
-    >
-      <div className="site-container" ref={ref} style={{ position: "relative", zIndex: 10 }}>
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          style={{ display: "flex", flexDirection: "column", gap: "48px" }}
-        >
-          <motion.div variants={fadeRise} style={{ position: "relative", maxWidth: "440px", marginLeft: "auto", marginRight: "auto" }}>
-            <div style={{ ...cardStyle, padding: "32px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-              <div
-                style={{
-                  width: "168px",
-                  height: "168px",
-                  marginBottom: "20px",
-                  borderRadius: "50%",
-                  overflow: "hidden",
-                  border: `2px solid ${colors.accentBorder}`,
-                }}
-              >
-                <img
-                    src="/headshot.png"
-                    alt="Steven Kurt"
-                    style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        objectPosition: "center 20%",
-                        transform: "scale(1.8)",
-                    }}
-                    />
-              </div>
-              <p style={{ color: colors.textSecondary, fontSize: "14px", marginBottom: "24px", letterSpacing: "0.5px" }}>
-                Software Engineer
-              </p>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px", width: "100%" }}>
-                {stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    style={{
-                      padding: "16px 8px",
-                      background: colors.surfaceAlt,
-                      border: `1px solid ${colors.border}`,
-                      borderRadius: radius.md,
-                      textAlign: "center",
-                    }}
-                  >
-                    <p style={{ fontSize: "1.6rem", fontWeight: 700, color: colors.accent }}>{stat.value}</p>
-                    <p style={{ color: colors.textSecondary, fontSize: "12px", marginTop: "4px" }}>{stat.label}</p>
-                  </div>
-                ))}
-              </div>
+    <section ref={ref} id="about" className="section">
+      <div className="site-container">
+        <SectionHead index={1} label="About" title="Who I am" />
+
+        <div className="about-grid">
+          <div className="card about-card" data-reveal="1">
+            <div className="about-photo">
+              <Image
+                src="/headshot.png"
+                alt={profile.name}
+                fill
+                sizes="168px"
+                style={{ objectFit: "cover", objectPosition: "center 20%", transform: "scale(1.8)" }}
+              />
             </div>
-          </motion.div>
-
-          <motion.div variants={fadeRise} style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
-            <h2 style={{ fontSize: "2.5rem", fontWeight: 700, color: colors.textPrimary }}>Who I Am</h2>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: "18px", color: colors.textSecondary, fontSize: "18px", lineHeight: 1.8 }}>
-              <p>
-                <span style={{ color: colors.textPrimary, fontWeight: 600 }}>Computer Science graduate</span> from{" "}
-                <span style={{ color: colors.accent, fontWeight: 600 }}>New York Institute of Technology</span> with hands-on experience building production applications in{" "}
-                <span style={{ color: colors.textPrimary, fontWeight: 600 }}>React, Python, and Firebase</span>.
-              </p>
-              <p>
-                I combine software development skills with operations expertise to deliver{" "}
-                <span style={{ color: colors.accent, fontWeight: 600 }}>data-driven solutions</span> that improve efficiency and solve real-world problems. My background in operations management gives me a unique perspective on building systems that actually work in production environments.
-              </p>
-              <p>
-                From mobile attendance solutions reducing data entry errors by <span style={{ color: colors.textPrimary, fontWeight: 600 }}>70%+</span> to multi-tenant platforms built for real-world operations, I create full-stack applications that make a measurable impact.
-              </p>
-              <p>
-                Whether it&apos;s architecting an <span style={{ color: colors.accent, fontWeight: 600 }}>LLM-powered dispatch pipeline</span> or migrating a production database to <span style={{ color: colors.accent, fontWeight: 600 }}>Azure</span> without data loss, I bring the same precision and ownership to every system I build.
-              </p>
+            <p className="about-name">{profile.name}</p>
+            <p className="about-role">
+              {profile.currentRole.title} · {profile.currentRole.company}
+            </p>
+            <div className="about-stats">
+              {about.stats.map((stat) => (
+                <div key={stat.label} className="about-stat">
+                  <p className="about-stat-value">
+                    <span data-count={stat.value}>{stat.value}</span>
+                    {stat.suffix}
+                  </p>
+                  <p className="about-stat-label">{stat.label}</p>
+                </div>
+              ))}
             </div>
+          </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", marginTop: "8px" }}>
-              {highlights.map((highlight) => {
-                const Icon = highlight.icon;
+          <div className="about-copy">
+            {about.paragraphs.map((p) => (
+              <p key={p.slice(0, 24)} className="about-text" data-reveal="1">
+                {p}
+              </p>
+            ))}
+
+            <blockquote className="about-quote" data-reveal="2">
+              {about.pullQuote}
+            </blockquote>
+
+            <div className="about-highlights">
+              {about.highlights.map((h, i) => {
+                const Icon = highlightIcons[h.icon];
                 return (
-                  <motion.div
-                    key={highlight.title}
-                    whileHover={{ y: -4 }}
-                    style={{ ...cardStyle, padding: "20px" }}
-                  >
-                    <div
-                      style={{
-                        width: "40px",
-                        height: "40px",
-                        background: colors.accentTint,
-                        border: `1px solid ${colors.accentBorder}`,
-                        borderRadius: radius.sm,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        marginBottom: "12px",
-                      }}
-                    >
-                      <Icon style={{ fontSize: "18px", color: colors.accent }} />
-                    </div>
-                    <h4 style={{ color: colors.textPrimary, fontSize: "16px", fontWeight: 600, marginBottom: "4px" }}>
-                      {highlight.title}
-                    </h4>
-                    <p style={{ color: colors.textSecondary, fontSize: "13px", lineHeight: 1.5 }}>
-                      {highlight.description}
-                    </p>
-                  </motion.div>
+                  <div key={h.title} className="card card-lift about-highlight" data-reveal={3 + i}>
+                    <span className="icon-tile" aria-hidden="true">
+                      <Icon />
+                    </span>
+                    <h3>{h.title}</h3>
+                    <p>{h.description}</p>
+                  </div>
                 );
               })}
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

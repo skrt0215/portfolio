@@ -1,62 +1,32 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { FiArrowUp } from "react-icons/fi";
-import { colors, radius } from "@/lib/theme";
+import { profile } from "@/lib/content";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
   return (
-    <footer style={{ borderTop: `1px solid ${colors.border}`, position: "relative" }}>
+    <footer style={{ borderTop: "1px solid var(--border)", position: "relative" }}>
       <div
+        className="site-container"
         style={{
-          maxWidth: "1140px",
-          marginLeft: "auto",
-          marginRight: "auto",
-          paddingTop: "48px",
-          paddingBottom: "48px",
+          paddingTop: "40px",
+          paddingBottom: "40px",
           display: "flex",
-          flexDirection: "column",
+          flexWrap: "wrap",
           alignItems: "center",
-          gap: "20px",
+          justifyContent: "space-between",
+          gap: "16px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "8px", fontFamily: "var(--font-roboto-mono), monospace", color: colors.textSecondary, fontSize: "14px" }}>
-          <span>&copy; {currentYear}</span>
-          <span style={{ color: colors.textPrimary, fontWeight: 600 }}>Steven Kurt</span>
+        <div style={{ fontFamily: "var(--mono)", color: "var(--text-2)", fontSize: "var(--fs-xs)" }}>
+          &copy; {currentYear} <span style={{ color: "var(--text)", fontWeight: 600 }}>{profile.name}</span>
+          <span style={{ margin: "0 10px", color: "var(--text-3)" }}>/</span>
+          Built with Next.js &amp; Anime.js
         </div>
 
-        <p style={{ fontSize: "13px", color: colors.textSecondary }}>
-          Built with Next.js, React &amp; Framer Motion
-        </p>
-
-        <motion.button
-          onClick={scrollToTop}
-          whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.97 }}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-            padding: "10px 22px",
-            background: "transparent",
-            border: `1px solid ${colors.border}`,
-            borderRadius: radius.sm,
-            color: colors.textPrimary,
-            fontWeight: 500,
-            fontSize: "14px",
-            cursor: "pointer",
-            transition: "border-color 0.2s",
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.borderColor = colors.accentBorder)}
-          onMouseLeave={(e) => (e.currentTarget.style.borderColor = colors.border)}
-        >
-          <span>Back to Top</span>
-          <FiArrowUp style={{ fontSize: "16px" }} />
-        </motion.button>
+        <a href="#home" className="btn btn-ghost btn-sm" style={{ borderColor: "var(--border)" }}>
+          Back to top <FiArrowUp aria-hidden="true" />
+        </a>
       </div>
     </footer>
   );

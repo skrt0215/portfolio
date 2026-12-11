@@ -1,4 +1,8 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="64" height="64" rx="8" fill="#0E1116"/>
-  <text x="32" y="44" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="700" fill="#2E6FB8" text-anchor="middle">SK</text>
+  <!-- "SK" drawn as strokes, so it renders the same everywhere (SVG favicons can't load web fonts). -->
+  <rect width="64" height="64" rx="8" fill="#0A0D0B"/>
+  <g stroke="#F5A524" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+    <path d="M29 18 H14 V31 H27 V44 H12"/>
+    <path d="M36 18 V46 M52 18 L38 32 L52 46"/>
+  </g>
 </svg>

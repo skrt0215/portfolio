@@ -1,16 +1,23 @@
+// The palette itself lives in app/globals.css (:root). These are references to it,
+// so a re-theme is a one-file change. Use literal values only where a library needs them (e.g. anime.js tweens).
 export const colors = {
-  bg: "#0E1116",
-  bgAlt: "#14181F",
-  surface: "#1A1F28",
-  surfaceAlt: "#161B22",
-  border: "rgba(255, 255, 255, 0.08)",
-  borderStrong: "rgba(255, 255, 255, 0.14)",
-  textPrimary: "#E8EAED",
-  textSecondary: "#9AA0A8",
-  accent: "#2E6FB8",
-  accentDark: "#1F3A5F",
-  accentTint: "rgba(46, 111, 184, 0.12)",
-  accentBorder: "rgba(46, 111, 184, 0.4)",
+  bg: "var(--bg)",
+  bgAlt: "var(--bg-alt)",
+  surface: "var(--surface)",
+  surfaceAlt: "var(--surface-alt)",
+  border: "var(--border)",
+  borderStrong: "var(--border-strong)",
+  textPrimary: "var(--text)",
+  textSecondary: "var(--text-2)",
+  textMuted: "var(--text-3)",
+  accent: "var(--accent)",
+  accentBright: "var(--accent-bright)",
+  accentDark: "var(--accent-dark)",
+  accentTint: "var(--accent-tint)",
+  accentBorder: "var(--accent-border)",
+  pass: "var(--pass)",
+  warn: "var(--warn)",
+  ai: "var(--ai)",
 } as const;
 
 export const radius = {
@@ -28,14 +35,6 @@ export const cardStyle = {
   boxShadow: softShadow,
 } as const;
 
-export const fadeRise = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
-} as const;
-
-export const stagger = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
-};
+export const monoFont = "var(--font-mono), ui-monospace, monospace";
 
 export const RESUME_PATH = "/Steven_Kurt_Resume.pdf";
